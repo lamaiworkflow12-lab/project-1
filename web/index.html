@@ -177,6 +177,61 @@ aside input,aside select{width:100%}
 .danger{color:var(--stuck)}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 
+/* fix center */
+#fixes{position:absolute;inset:0;overflow:auto;display:none;background:var(--bg);padding:20px max(2.4vw,16px) 40px}
+.fxwrap{max-width:980px;margin:0 auto}
+.fxtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:8px}
+.fxtop h2{margin:0;font-size:22px;font-weight:650;letter-spacing:-.015em}
+.fxtop p{margin:4px 0 0;color:var(--soft)}
+.errbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.errbox label{font-size:12.5px;font-weight:600;color:var(--soft);display:block;margin-bottom:6px}
+.errbox textarea{min-height:64px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.errres{margin-top:10px;font-size:13.5px}
+.errres:empty{display:none}
+.fxh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--soft);margin:26px 0 10px}
+.fxh .n{color:var(--faint);font-weight:500}
+.fx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 2px #0e11160a;scroll-margin-top:16px}
+.fx.stuck{border-left:3px solid var(--stuck)}
+.fx.doing{border-left:3px solid var(--doing)}
+.fx.flash{animation:flash 1.2s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--accent-bg)}}
+.fxhead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.fxhead h3{margin:0;font-size:17px;font-weight:650}
+.fxhead .meta{color:var(--soft);font-size:13px;display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.fxhead .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:14px}
+.pbar i{display:block;height:100%;background:var(--done);border-radius:9px;transition:width .3s ease}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.fact{background:var(--canvas);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.fact b{display:block;font-size:12px;color:var(--soft);font-weight:600;margin-bottom:2px}
+.block{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--stuck);background:color-mix(in srgb,var(--stuck) 9%,transparent);border-radius:10px;padding:8px 12px}
+.block button{margin-left:auto;min-height:32px;font-size:13px}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.step input{width:22px;height:22px;min-height:0;margin:3px 0 0;accent-color:var(--done);cursor:pointer}
+.step .t{font-size:14px}
+.step.ok .t>span{color:var(--faint);text-decoration:line-through}
+.where{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--canvas);color:var(--soft);border:1px solid var(--line)}
+.cmd{display:flex;align-items:center;gap:8px;margin-top:6px;background:light-dark(#0e1116,#05060a);color:#e8eaf0;border-radius:9px;padding:4px 4px 4px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.cmd code{flex:1;overflow-x:auto;white-space:pre;padding:6px 0}
+.cmd button{background:#ffffff14;border:0;color:#e8eaf0;min-height:32px;font-size:12px;padding:0 10px}
+.cmd button:hover{background:#ffffff26}
+.check{margin-top:12px;font-size:13.5px;border:1px dashed var(--line2);border-radius:10px;padding:10px 12px}
+.check b{color:var(--done)}
+details.more{margin-top:10px;font-size:13.5px}
+details.more summary{cursor:pointer;color:var(--accent);font-weight:500;min-height:32px;display:flex;align-items:center}
+details.more ul{margin:4px 0 0;padding-left:18px}
+.addstep{display:flex;gap:8px;margin-top:10px}
+.addstep input{flex:1}
+.nextg{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.nextg>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:0 14px;min-height:50px;cursor:pointer;font-weight:600}
+.nextg>summary::-webkit-details-marker{display:none}
+.nextg>summary .meta{margin-left:auto;color:var(--faint);font-weight:400;font-size:12.5px}
+.nextg>.in{padding:0 16px 16px}
+.badge{background:var(--stuck);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px;line-height:1.5}
+.allok{text-align:center;padding:28px;border:1px dashed var(--line2);border-radius:14px;color:var(--soft)}
+@media(max-width:700px){.fxtop,.facts{grid-template-columns:1fr}.fx{padding:16px}}
+
 /* overlays */
 .scrim{position:fixed;inset:0;background:light-dark(#0e111633,#0009);display:none;z-index:10;padding:10vh 16px 16px;justify-items:center;align-items:start}
 .scrim.open{display:grid;animation:fade .15s ease}
@@ -226,7 +281,7 @@ aside input,aside select{width:100%}
 </section>
 <div class="bar">
   <div class="tabs" role="tablist" aria-label="View">
-    <button role="tab" id="t-map" data-v="map">Map</button><button role="tab" id="t-board" data-v="board">Board</button><button role="tab" id="t-list" data-v="list">List</button>
+    <button role="tab" id="t-map" data-v="map">Map</button><button role="tab" id="t-board" data-v="board">Board</button><button role="tab" id="t-list" data-v="list">List</button><button role="tab" id="t-fixes" data-v="fixes">Fix center <span class="badge" id="fxbadge"></span></button>
   </div>
   <div class="chips" id="chips" aria-label="Filter by group"></div>
 </div>
@@ -240,6 +295,7 @@ aside input,aside select{width:100%}
     </div>
     <div id="board"></div>
     <div id="list"></div>
+    <div id="fixes"></div>
   </div>
   <aside id="panel"></aside>
 </main>
@@ -258,7 +314,7 @@ aside input,aside select{width:100%}
   <div class="keys">
     <span>Search or jump</span><span><kbd>Ctrl</kbd><kbd>K</kbd></span>
     <span>New item</span><span><kbd>N</kbd></span>
-    <span>Map, board, list</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span>
+    <span>Map, board, list, fix center</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span>
     <span>Fit map to screen</span><span><kbd>F</kbd></span>
     <span>Undo / redo</span><span><kbd>Ctrl</kbd><kbd>Z</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd></span>
     <span>Close or deselect</span><span><kbd>Esc</kbd></span>
@@ -291,7 +347,7 @@ const SEED={nodes:[
  {id:"p1",name:"project-1",group:"repo",status:"done",notes:"GitHub repo with write access. The project web is merged into main.",url:"https://github.com/lamaiworkflow12-lab/project-1"},
  {id:"cc",name:"Claude Code",group:"setup",status:"done",notes:"Installed on the laptop."},
  {id:"git",name:"Git",group:"setup",status:"done",notes:"Installed with winget so plugins can download."},
- {id:"node",name:"Node.js",group:"setup",status:"todo",notes:"Needed for npx installs (claude-mem, Anatomy)."},
+ {id:"node",name:"Node.js",group:"setup",status:"doing",notes:"npx ran on your laptop, so Node.js looks installed. Confirm the version: Anatomy needs 20.10 or later."},
  {id:"status",name:"Usage status line",group:"setup",status:"todo",notes:"Shows 5-hour and weekly limits. Run /statusline in Claude Code."},
  {id:"sp",name:"Superpowers",group:"plugin",status:"done",notes:"Planning, TDD, debugging and code review skills.",url:"https://github.com/obra/superpowers"},
  {id:"pt",name:"Ponytail",group:"plugin",status:"done",notes:"Pushes Claude to the simplest code that works.",url:"https://github.com/DietrichGebert/ponytail"},
@@ -304,9 +360,53 @@ const SEED={nodes:[
  {id:"gdrive",name:"Google Drive",group:"app",status:"done",notes:"Connected to Claude, with Docs and Sheets."},
  {id:"gh",name:"GitHub",group:"app",status:"done",notes:"Claude GitHub App installed, pushes work."},
  {id:"usage",name:"Usage widget",group:"idea",status:"todo",notes:"Add the Claude app's own Usage widget to the iPhone Home Screen."},
- {id:"web",name:"This project web",group:"idea",status:"done",notes:"A live map of everything you're doing."}
+ {id:"web",name:"This project web",group:"idea",status:"doing",notes:"A live map of everything you're doing. The latest version is waiting in pull request #2.",url:"https://github.com/lamaiworkflow12-lab/project-1/pull/2"}
 ],links:[["me","laptop"],["me","iphone"],["me","cloud"],["laptop","cc"],["cc","git"],["cc","node"],["cc","status"],["cc","sp"],["cc","pt"],["cc","cv"],["cc","cm"],["cc","an"],["node","cm"],["node","an"],["cv","status"],["git","sp"],["cloud","p1"],["p1","gh"],["me","p1"],["laptop","cmp"],["cmp","gmail"],["me","gmail"],["me","gcal"],["me","gdrive"],["iphone","usage"],["status","usage"],["p1","web"],["cloud","web"]]};
 const KEY="projectweb.v1";
+/* Fix guides: where = ps (PowerShell, outside Claude Code), cc (inside Claude Code), phone, web */
+const GUIDES={
+ cm:{problem:"Hooks fail at session start, on every message and when a reply ends: \u201cExecutable not found in $PATH: claude-mem\u201d and \u201cBun was not found\u201d.",
+  cause:"Installing with /plugin added claude-mem's hooks but not the claude-mem program, or Bun, the tool it needs to run.",
+  requires:["node"],
+  steps:[{t:"Leave Claude Code",w:"cc",c:"/exit"},
+   {t:"Check Node.js works. If it says \u201cnot recognized\u201d, do the Node.js fix first.",w:"ps",c:"node --version"},
+   {t:"Run claude-mem's installer. Choose Claude Code when it asks, and finish the browser page if one opens. You can skip the email question.",w:"ps",c:"npx claude-mem install"},
+   {t:"Close PowerShell, open a new window and start Claude Code",w:"ps",c:"claude"}],
+  check:"Send any message. No \u201chook failed\u201d lines appear, at the start or after the reply.",
+  more:["If the installer seems frozen for more than 5 minutes, it is waiting for an answer: run it in PowerShell yourself, not inside Claude Code.","Still failing? In Claude Code type /plugin, pick claude-mem and uninstall it. Everything else keeps working without it.","claude-mem sends anonymous usage stats by default. Turn them off with: npx claude-mem telemetry disable"]},
+ node:{problem:"Needed for npx installs (claude-mem, Anatomy, Composio's helpers).",cause:"npx already ran on your laptop, so it is probably installed. This confirms the version.",
+  steps:[{t:"Check the version. You want v20.10 or later.",w:"ps",c:"node --version"},
+   {t:"Only if it isn't recognized or is older than v20.10: install the current LTS, then open a new PowerShell window",w:"ps",c:"winget install OpenJS.NodeJS.LTS"}],
+  check:"node --version prints v20.10 or later."},
+ status:{problem:"See your 5-hour and weekly usage at the bottom of every Claude Code session.",cause:"Caveman's status line is there now; this replaces it.",
+  steps:[{t:"In Claude Code, ask for it. Approve the changes it asks about.",w:"cc",c:"/statusline show my 5-hour and weekly usage limit percentages with their reset times"},
+   {t:"Restart Claude Code",w:"cc",c:"/exit"}],
+  check:"After Claude's first reply, the bottom line shows something like \u201c5h 23% \u00b7 week 41%\u201d. Usage only appears on Pro, Max or Ultra plans."},
+ an:{problem:"Skill that draws detailed, interactive isometric figures for docs and explainers.",requires:["node"],
+  steps:[{t:"Install the skill for Claude Code",w:"ps",c:"npx skills add wheresryan22/anatomy -g -a claude-code"},{t:"Start Claude Code again",w:"ps",c:"claude"}],
+  check:"Ask Claude Code: \u201cWhich skills do you have?\u201d. Anatomy is in the list."},
+ cmp:{problem:"One login that connects many apps to Claude Code.",cause:"Windows support is experimental, and your app logins pass through Composio's servers.",
+  steps:[{t:"Install Composio",w:"ps",c:"irm https://raw.githubusercontent.com/ComposioHQ/composio/next/install.ps1 | iex"},
+   {t:"Open a new PowerShell window and sign in",w:"ps",c:"composio login"},{t:"Run setup",w:"ps",c:"composio setup"},
+   {t:"Link each app you want, for example Gmail",w:"ps",c:"composio link gmail"}],
+  check:"Start claude and ask it to use Composio to read your latest email.",
+  more:["Gmail, Calendar and Drive are already connected through Claude itself, so you may not need Composio for those."]},
+ usage:{problem:"See your Claude usage on the iPhone Home Screen.",
+  steps:[{t:"Update the Claude app from the App Store",w:"phone"},{t:"Hold an empty spot on the Home Screen, tap Edit, then Add Widget",w:"phone"},{t:"Search for Claude, choose Usage, pick a size and tap Add Widget",w:"phone"}],
+  check:"The widget shows your current usage."},
+ web:{problem:"The newest version of this page is in an open pull request.",
+  steps:[{t:"Open pull request #2 on GitHub and click Merge pull request",w:"web",u:"https://github.com/lamaiworkflow12-lab/project-1/pull/2"}],
+  check:"The pull request shows as Merged."}
+};
+const WHERE={ps:"PowerShell",cc:"Claude Code",phone:"iPhone",web:"GitHub"};
+const ERRS=[
+ [/claude-mem|bun was not found/i,"cm","claude-mem's program or Bun is missing."],
+ [/'?claude'? is not recognized|term 'claude'|claude: command not found/i,null,"PowerShell can't find Claude Code. Press Start, search \u201cenvironment variables\u201d, open \u201cEdit environment variables for your account\u201d, edit Path, add %USERPROFILE%\\.local\\bin, then open a new PowerShell window."],
+ [/'?git'? (is )?not (found|recognized)|command 'git' not found/i,null,"Git isn't installed. In PowerShell run: winget install --id Git.Git -e --source winget, then open a new window."],
+ [/'?(node|npx|npm)'? is not recognized|(node|npx): command not found/i,"node","Node.js isn't installed or PowerShell can't find it."],
+ [/unsafe location/i,null,"Claude Code was started from a folder it won't trust for this. Run cd ~ first, then claude."],
+ [/winget.*not recognized/i,null,"winget is missing. Install \u201cApp Installer\u201d from the Microsoft Store, or download the installer from the tool's website."],
+ [/hook (failed|exited)/i,null,"A plugin's hook failed. Type /hooks in Claude Code to see which plugin it belongs to. If it's claude-mem, use its fix below."]];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ic=(k,st="")=>`<svg class="ic" viewBox="0 0 24 24" style="${st}">${ICON[k]||ICON.idea}</svg>`;
@@ -319,7 +419,12 @@ let S,past=[],future=[],sel=null,view="map",filt={g:"",s:""},cam={x:0,y:0,k:1},s
 function load(d){
   let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   S=(d&&d.nodes)?d:(saved&&saved.nodes?saved:structuredClone(SEED));
-  S.log??=[];if(!S.log.length)S.log.push({t:Date.now(),text:"Map created"});
+  S.log??=[];if(!S.log.length)S.log.push({t:Date.now(),text:"Map created"});S.ticks??={};S.custom??={};
+  if(!(S.v>=2)){const fx=(id,f)=>{const n=S.nodes.find(x=>x.id===id);if(n)f(n)};
+    fx("node",n=>{if(n.status==="todo"){n.status="doing";n.notes="npx ran on your laptop, so Node.js looks installed. Confirm the version: Anatomy needs 20.10 or later."}});
+    fx("p1",n=>{if(n.status==="doing"){n.status="done";n.notes="GitHub repo with write access. The project web is merged into main."}});
+    fx("web",n=>{n.status="doing";n.url="https://github.com/lamaiworkflow12-lab/project-1/pull/2";n.notes="A live map of everything you're doing. The latest version is waiting in pull request #2."});
+    S.v=2;S.log.unshift({t:Date.now(),text:"Statuses updated to match the latest setup"});save()}
   let v="map";try{v=localStorage.getItem(KEY+".view")||"map"}catch(e){}
   layoutInit();setView(v,true);tick();setTimeout(fit,1400);setTimeout(()=>{if(!touched)fit()},3200);
   window.claude?.hot?.snapshot?.(()=>S);
@@ -341,7 +446,7 @@ let tt;function toast(m,canUndo=true){$("toastT").textContent=m;$("toastU").styl
 $("toastU").onclick=()=>{undo();$("toast").classList.remove("on")};
 
 /* ---------- render ---------- */
-function render(){tiles();chips();if(view==="map")mapDom();if(view==="board")board();if(view==="list")list();panel();$("undo").disabled=!past.length;$("redo").disabled=!future.length}
+function render(){tiles();chips();if(view==="map")mapDom();if(view==="board")board();if(view==="list")list();if(view==="fixes")fixes();panel();const sc=items().filter(x=>x.status==="stuck").length;$("fxbadge").textContent=sc||"";$("fxbadge").style.display=sc?"":"none";$("undo").disabled=!past.length;$("redo").disabled=!future.length}
 function tiles(){
   const it=items(),t=it.length||1,c=k=>it.filter(n=>n.status===k).length,done=c("done");
   $("lead").textContent=`${it.length} items across ${new Set(it.map(n=>n.group)).size} groups · ${Math.round(done/t*100)}% complete`;
@@ -474,7 +579,7 @@ $("board").addEventListener("dragstart",e=>{const c=e.target.closest(".bcard");i
 $("board").addEventListener("dragend",e=>{e.target.closest?.(".bcard")?.classList.remove("dragging");document.querySelectorAll(".col.over").forEach(c=>c.classList.remove("over"))});
 $("board").addEventListener("dragover",e=>{const c=e.target.closest(".col");if(!c||!dragId)return;e.preventDefault();document.querySelectorAll(".col.over").forEach(x=>x!==c&&x.classList.remove("over"));c.classList.add("over")});
 $("board").addEventListener("drop",e=>{const c=e.target.closest(".col");if(!c||!dragId)return;e.preventDefault();const n=byId(dragId),k=c.dataset.col;dragId=null;
-  if(n&&n.status!==k)change(()=>{n.status=k},`${n.name} moved to ${STATUS[k].n}`,n.id);else render()});
+  if(n&&n.status!==k)change(()=>{n.status=k;n.since=Date.now()},`${n.name} moved to ${STATUS[k].n}`,n.id);else render()});
 $("board").addEventListener("click",e=>{const c=e.target.closest(".bcard");if(c)select(c.dataset.id)});
 $("board").addEventListener("keydown",e=>{const c=e.target.closest(".bcard");if(c&&e.key==="Enter")select(c.dataset.id)});
 
@@ -491,7 +596,7 @@ $("list").addEventListener("click",e=>{const h=e.target.closest("[data-sort]");i
   const r=e.target.closest("tr[data-id]");if(r)select(r.dataset.id)});
 
 /* ---------- panel ---------- */
-function rowBtn(n,meta){return `<button class="r" data-go="${esc(n.id)}">${sdot(n.status)}${esc(n.name)}<span class="meta">${esc(meta??G(n).n)}</span></button>`}
+function rowBtn(n,meta){return `<button class="r" data-go="${esc(n.id)}"${(n.status==="stuck"||n.status==="doing")?` data-fix="${esc(n.id)}"`:""}>${sdot(n.status)}${esc(n.name)}<span class="meta">${esc(meta??G(n).n)}</span></button>`}
 function panel(){
   const n=byId(sel);
   if(!n){
@@ -520,13 +625,16 @@ function panel(){
     ${n.url&&/^https?:\/\//.test(n.url)?`<a class="lnk" href="${esc(n.url)}" target="_blank" rel="noopener">${ic("ext","width:14px;height:14px")}Open ${esc(n.url.replace(/^https?:\/\/(www\.)?/,"").split("/")[0])}</a>`:""}
     <div class="sec"><h3>Connections<span>${conns.length}</span></h3><div class="rows">${conns.map(c=>`<div class="r" style="padding-right:4px"><button class="r" style="padding:0;min-height:44px" data-go="${esc(c.id)}">${c.group==="me"?gtile("me"):sdot(c.status)}${esc(c.name)}</button><button class="rm" data-unlink="${esc(c.id)}" aria-label="Remove connection to ${esc(c.name)}">Remove</button></div>`).join("")||'<div class="emptyr">No connections yet.</div>'}</div>
       <select id="eLink" style="margin-top:8px" aria-label="Add a connection"><option value="">+ Add a connection…</option>${others.map(o=>`<option value="${esc(o.id)}">${esc(o.name)}</option>`).join("")}</select></div>
+    ${guideSummary(n)}
     ${acts.length?`<div class="sec"><h3>Activity</h3><ul class="log">${acts.map(l=>`<li><span>${esc(l.text)}<time>${ago(l.t)}</time></span></li>`).join("")}</ul></div>`:""}
     ${me?"":`<div class="btnrow"><button id="del" class="ghost danger">Delete item</button></div>`}</div>`;
 }
 function select(id){sel=id;render();if(id)focusNode(id)}
 $("panel").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const n=byId(sel);
+  if(t.dataset.fix&&!sel){openFix(t.dataset.fix);return}
+  if(t.dataset.openfix){openFix(t.dataset.openfix);return}
   if(t.dataset.go){select(t.dataset.go);return}
-  if(t.dataset.st&&n&&n.status!==t.dataset.st){const k=t.dataset.st;change(()=>{n.status=k},`${n.name} marked ${STATUS[k].n}`,n.id);return}
+  if(t.dataset.st&&n&&n.status!==t.dataset.st){const k=t.dataset.st;change(()=>{n.status=k;n.since=Date.now()},`${n.name} marked ${STATUS[k].n}`,n.id);return}
   if(t.dataset.unlink&&n){const o=byId(t.dataset.unlink);change(()=>{S.links=S.links.filter(l=>!(l.includes(n.id)&&l.includes(o.id)))},`Disconnected ${n.name} from ${o.name}`,n.id);return}
   if(t.id==="close")select(null);
   if(t.id==="del"&&n){sel=null;change(()=>{S.nodes=S.nodes.filter(x=>x.id!==n.id);S.links=S.links.filter(l=>!l.includes(n.id));sim.delete(n.id)},`Deleted ${n.name}`)}
@@ -541,9 +649,63 @@ $("panel").addEventListener("change",e=>{const n=byId(sel);if(!n)return;const t=
   if(t.id==="eLink"&&t.value){const o=byId(t.value);change(()=>S.links.push([n.id,o.id]),`Connected ${n.name} to ${o.name}`,n.id)}
 });
 
+/* ---------- fix center ---------- */
+const sinceTxt=n=>{if(!n.since)return"";const s=(Date.now()-n.since)/1000,u=s<3600?Math.max(1,Math.floor(s/60))+" min":s<86400?Math.floor(s/3600)+" h":Math.floor(s/86400)+" days";return (n.status==="stuck"?"Stuck for ":"In progress for ")+u};
+function stepsOf(n){const g=GUIDES[n.id];return [...(g?.steps||[]),...(S.custom[n.id]||[]).map(t=>({t,custom:1}))]}
+function tickSet(id){return new Set(S.ticks[id]||[])}
+function blockers(n){return (GUIDES[n.id]?.requires||[]).map(byId).filter(b=>b&&b.status!=="done")}
+function guideSummary(n){if(n.group==="me")return"";const st=stepsOf(n);if(!st.length&&n.status!=="stuck"&&n.status!=="doing")return"";
+  const d=tickSet(n.id).size;return `<div class="sec"><h3>Fix guide<span>${st.length?`${Math.min(d,st.length)} of ${st.length} steps`:"No steps yet"}</span></h3>
+  ${GUIDES[n.id]?`<p style="margin:0 0 10px;color:var(--soft);font-size:13.5px">${esc(GUIDES[n.id].problem)}</p>`:""}<button class="primary" data-openfix="${esc(n.id)}">Open step-by-step guide</button></div>`}
+function stepHtml(n,s,i,done){return `<li class="step${done?" ok":""}"><input type="checkbox" data-tick="${esc(n.id)}" data-i="${i}" ${done?"checked":""} aria-label="Step ${i+1} done">
+  <div class="t">${s.w?`<span class="where" style="text-decoration:none">${WHERE[s.w]}</span>`:""}<span>${esc(s.t)}</span>${s.custom?` <button class="ghost" style="min-height:28px;padding:0 6px;font-size:12px;color:var(--faint)" data-rmstep="${esc(n.id)}" data-i="${i-(GUIDES[n.id]?.steps.length||0)}" aria-label="Remove this step">Remove</button>`:""}
+  ${s.c?`<div class="cmd"><code>${esc(s.c)}</code><button data-copy="${esc(s.c)}">Copy</button></div>`:""}
+  ${s.u?`<div><a class="lnk" href="${esc(s.u)}" target="_blank" rel="noopener">${ic("ext","width:14px;height:14px")}Open on GitHub</a></div>`:""}</div></li>`}
+function fixCard(n){const g=GUIDES[n.id],st=stepsOf(n),tk=tickSet(n.id),d=st.filter((_,i)=>tk.has(i)).length,bl=blockers(n);
+  return `<article class="fx ${n.status}" id="fx-${esc(n.id)}">
+   <div class="fxhead">${gtile(n.group)}<div><h3>${esc(n.name)}</h3><div class="meta"><span>${esc(G(n).n)}</span><span>${sdot(n.status)} ${ST(n).n}</span>${sinceTxt(n)?`<span>${sinceTxt(n)}</span>`:""}<span>${st.length?`${d} of ${st.length} steps done`:""}</span></div></div>
+    <div class="acts"><button data-mapgo="${esc(n.id)}">Show on map</button><button class="primary" data-markdone="${esc(n.id)}">${n.status==="stuck"?"Mark as fixed":"Mark as done"}</button></div></div>
+   ${st.length?`<div class="pbar"><i style="width:${d/st.length*100}%"></i></div>`:""}
+   ${bl.length?`<div class="block">${ic("link","width:14px;height:14px")}Waiting on ${bl.map(b=>esc(b.name)).join(", ")} (${bl.map(b=>ST(b).n.toLowerCase()).join(", ")})<button data-jump="${esc(bl[0].id)}">Go to ${esc(bl[0].name)}</button></div>`:""}
+   <div class="facts"><div class="fact"><b>${n.status==="stuck"?"Problem":"Goal"}</b>${esc(g?.problem||n.notes||"No details yet. Add notes from the side panel.")}</div><div class="fact"><b>${g?.cause?(n.status==="stuck"?"Likely cause":"Context"):"Your notes"}</b>${esc(g?.cause||n.notes||"None yet.")}</div></div>
+   ${st.length?`<ol class="steps">${st.map((s,i)=>stepHtml(n,s,i,tk.has(i))).join("")}</ol>`:""}
+   ${g?.check?`<div class="check"><b>How to check it worked:</b> ${esc(g.check)}</div>`:""}
+   ${g?.more?`<details class="more"><summary>Still not working?</summary><ul>${g.more.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></details>`:""}
+   <form class="addstep" data-addstep="${esc(n.id)}"><input aria-label="Add your own step for ${esc(n.name)}" placeholder="Add your own step…"><button type="submit">Add step</button></form>
+  </article>`}
+function fixes(){const it=items(),stuck=it.filter(n=>n.status==="stuck"),doing=it.filter(n=>n.status==="doing"),next=it.filter(n=>n.status==="todo"&&GUIDES[n.id]);
+  const keep=$("errQ")?.value||"";
+  $("fixes").innerHTML=`<div class="fxwrap"><div class="fxtop"><div><h2>Fix center</h2><p>${stuck.length?`${stuck.length} stuck, ${doing.length} in progress. Work through the steps; each command has a Copy button and says where to run it.`:`Nothing is stuck. ${doing.length} in progress.`}</p></div>
+   <div class="errbox"><label for="errQ">Got an error? Paste it here</label><textarea id="errQ" placeholder="e.g. Executable not found in $PATH: &quot;claude-mem&quot;">${esc(keep)}</textarea><div class="errres" id="errR"></div></div></div>
+   <div class="fxh">${sdot("stuck")}Stuck<span class="n">${stuck.length}</span></div>${stuck.map(fixCard).join("")||'<div class="allok">Nothing is stuck. Nice work.</div>'}
+   <div class="fxh">${sdot("doing")}In progress<span class="n">${doing.length}</span></div>${doing.map(fixCard).join("")||'<div class="allok">Nothing in progress. Start something from Up next.</div>'}
+   ${next.length?`<div class="fxh">${sdot("todo")}Up next, with guides<span class="n">${next.length}</span></div>${next.map(n=>`<details class="nextg"><summary>${gtile(n.group)}${esc(n.name)}<span class="meta">${stepsOf(n).length} steps</span></summary><div class="in">
+     <p style="margin:0 0 6px;color:var(--soft)">${esc(GUIDES[n.id].problem)}</p>${blockers(n).length?`<div class="block">Waiting on ${blockers(n).map(b=>esc(b.name)).join(", ")}</div>`:""}
+     <ol class="steps">${stepsOf(n).map((s,i)=>stepHtml(n,s,i,tickSet(n.id).has(i))).join("")}</ol>${GUIDES[n.id].check?`<div class="check"><b>How to check it worked:</b> ${esc(GUIDES[n.id].check)}</div>`:""}
+     <div class="btnrow" style="margin-top:12px"><button class="primary" data-start="${esc(n.id)}">Start this</button><button data-markdone="${esc(n.id)}">Already done</button></div></div></details>`).join("")}`:""}
+  </div>`;if(keep)matchErr()}
+function matchErr(){const q=$("errQ").value.trim(),r=$("errR");if(!q){r.innerHTML="";return}
+  const hits=ERRS.filter(([re])=>re.test(q));
+  r.innerHTML=hits.length?hits.map(([,id,msg])=>`<div style="margin-top:6px"><b style="color:var(--done)">Match:</b> ${esc(msg)}${id&&byId(id)?` <button class="ghost" style="min-height:30px;color:var(--accent)" data-jump="${esc(id)}">Go to ${esc(byId(id).name)} fix</button>`:""}</div>`).join("")
+   :`<span class="muted">No known fix for this one yet. Paste the full error into Claude Code or your Claude chat and ask what it means.</span>`}
+function openFix(id){setView("fixes");requestAnimationFrame(()=>{const n=byId(id),el=$("fx-"+id);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
+  else if(n){const d=[...document.querySelectorAll(".nextg")].find(x=>x.querySelector(`[data-start="${id}"]`));if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}}})}
+$("fixes").addEventListener("input",e=>{if(e.target.id==="errQ")matchErr()});
+$("fixes").addEventListener("change",e=>{const t=e.target;if(!t.dataset.tick)return;const id=t.dataset.tick,i=+t.dataset.i,set=tickSet(id);t.checked?set.add(i):set.delete(i);S.ticks[id]=[...set];save();
+  const n=byId(id),total=stepsOf(n).length;fixes();if(t.checked&&set.size===total&&n.status!=="done")toast(`All steps done for ${n.name}. Check it worked, then mark it ${n.status==="stuck"?"fixed":"done"}.`,false)});
+$("fixes").addEventListener("submit",e=>{const f=e.target.closest("[data-addstep]");if(!f)return;e.preventDefault();const v=f.querySelector("input").value.trim();if(!v)return;const id=f.dataset.addstep;
+  change(()=>{(S.custom[id]??=[]).push(v)},`Added a step to ${byId(id).name}`,id)});
+$("fixes").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.copy){navigator.clipboard?.writeText(t.dataset.copy).then(()=>{t.textContent="Copied";setTimeout(()=>t.textContent="Copy",1400)},()=>toast("Copy isn't allowed here. Select the text instead.",false));return}
+  if(t.dataset.markdone){const n=byId(t.dataset.markdone),was=n.status;change(()=>{n.status="done";n.since=Date.now()},was==="stuck"?`${n.name} fixed`:`${n.name} marked Done`,n.id);return}
+  if(t.dataset.start){const n=byId(t.dataset.start);change(()=>{n.status="doing";n.since=Date.now()},`Started ${n.name}`,n.id);requestAnimationFrame(()=>openFix(n.id));return}
+  if(t.dataset.mapgo){const id=t.dataset.mapgo;setView("map");setTimeout(()=>select(id),60);return}
+  if(t.dataset.jump){openFix(t.dataset.jump);return}
+  if(t.dataset.rmstep){const id=t.dataset.rmstep,i=+t.dataset.i;change(()=>{S.custom[id].splice(i,1);S.ticks[id]=[]},`Removed a step from ${byId(id).name}`,id)}});
+
 /* ---------- views & filters ---------- */
-function setView(v,quiet){view=["map","board","list"].includes(v)?v:"map";
-  ["map","board","list"].forEach(k=>{$(k).style.display=k===view?"block":"none";$("t-"+k).setAttribute("aria-selected",k===view)});
+function setView(v,quiet){view=["map","board","list","fixes"].includes(v)?v:"map";
+  ["map","board","list","fixes"].forEach(k=>{$(k).style.display=k===view?"block":"none";$("t-"+k).setAttribute("aria-selected",k===view)});
   try{localStorage.setItem(KEY+".view",view)}catch(e){}render();if(view==="map"&&!quiet){heat=Math.max(heat,.2);requestAnimationFrame(fit)}}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)setView(b.dataset.v)});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){filt.g=b.dataset.g;render()}});
@@ -566,7 +728,7 @@ $("addF").addEventListener("submit",e=>{e.preventDefault();const name=$("nName")
 /* command palette */
 let palItems=[],palI=0;
 function palBuild(){const q=$("palQ").value.trim().toLowerCase();
-  const acts=[["New item","N",openAdd],["Map view","1",()=>setView("map")],["Board view","2",()=>setView("board")],["List view","3",()=>setView("list")],["Fit map to screen","F",()=>{setView("map");fit()}],["Keyboard shortcuts","?",()=>openS("keyS")],["Clear filters","",()=>{filt={g:"",s:""};render()}]];
+  const acts=[["New item","N",openAdd],["Map view","1",()=>setView("map")],["Board view","2",()=>setView("board")],["List view","3",()=>setView("list")],["Fix center","4",()=>setView("fixes")],["Fit map to screen","F",()=>{setView("map");fit()}],["Keyboard shortcuts","?",()=>openS("keyS")],["Clear filters","",()=>{filt={g:"",s:""};render()}]];
   const its=S.nodes.filter(n=>!q||(n.name+" "+(n.notes||"")+" "+G(n).n).toLowerCase().includes(q)).slice(0,12);
   const ac=acts.filter(a=>!q||a[0].toLowerCase().includes(q));
   palItems=[...its.map(n=>({h:`${n.group==="me"?gtile("me"):sdot(n.status)}<span>${esc(n.name)}</span><span class="k">${esc(G(n).n)}</span>`,run:()=>{if(view!=="map"&&view!=="board"&&view!=="list")setView("map");select(n.id)},grp:"Items"})),
@@ -589,7 +751,7 @@ addEventListener("keydown",e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(documen
   if(open||typing)return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
-  const k=e.key.toLowerCase();if(k==="n"){e.preventDefault();openAdd()}if(k==="1")setView("map");if(k==="2")setView("board");if(k==="3")setView("list");if(k==="f"&&view==="map")fit();if(e.key==="?")openS("keyS")});
+  const k=e.key.toLowerCase();if(k==="n"){e.preventDefault();openAdd()}if(k==="1")setView("map");if(k==="2")setView("board");if(k==="3")setView("list");if(k==="4")setView("fixes");if(k==="f"&&view==="map")fit();if(e.key==="?")openS("keyS")});
 addEventListener("claude:export",e=>e.detail.setRows("#stage",S.nodes.map(n=>({Item:n.name,Group:G(n).n,Status:ST(n).n,Notes:n.notes||"",Link:n.url||"",Connections:peers(n.id).map(p=>p.name).join(", ")}))));
 setInterval(()=>{if(!sel&&!document.querySelector(".scrim.open")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))panel()},60000);
 
