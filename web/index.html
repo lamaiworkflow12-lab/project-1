@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My project web</title>
+<meta name="claude:search" content="An interactive web map of projects, tools, devices and apps, drawn as connected nodes on a deep blue field. Drag nodes, click one to see and edit its status, notes and links, filter by group or status, search, and add or connect new items. Like a mind map, knowledge graph or project constellation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--panel:#0e2f52;--line:#24507a;--ink:#ffffff;--soft:#a9c3dc;--sky:#8fd3ff;--pink:#ff5c8a;--done:#5ee0a0;--doing:#8fd3ff;--todo:#c9d6e3;--stuck:#ff5c8a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0}
+.sub{color:var(--soft);margin:6px 0 0;font-size:15px}
+.stats{display:flex;gap:24px;flex-wrap:wrap}
+.stat b{display:block;font-size:30px;font-weight:600;line-height:1}
+.stat span{font-size:13px;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 max(4vw,16px) 12px;align-items:center}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+textarea{width:100%;min-height:90px;resize:vertical}
+button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--sky)}
+button.main{background:var(--pink);border-color:var(--pink);color:#2a0712;font-weight:600}
+button.on{background:var(--sky);color:#06213a;border-color:var(--sky)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+#q{flex:1 1 180px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:5px 12px;border-radius:99px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border-top:1px solid var(--line);min-height:560px;height:calc(100% - 190px)}
+#stage{position:relative;background:radial-gradient(circle at 50% 45%,#11345a 0,var(--bg) 70%);overflow:hidden;touch-action:none;min-height:520px}
+svg{width:100%;height:100%;display:block;cursor:grab}
+svg.panning{cursor:grabbing}
+.link{stroke:#3f6f9c;stroke-width:1.4}
+.link.hi{stroke:var(--sky);stroke-width:2.4}
+.node{cursor:pointer}
+.node text{fill:var(--ink);font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.node.dim,.link.dim{opacity:.18}
+.node .ring{fill:none;stroke-width:2.5}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.zoom button{width:44px;padding:0}
+.hint{position:absolute;left:12px;bottom:12px;font-size:13px;color:var(--soft);background:#0a2540cc;padding:6px 10px;border-radius:8px}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:20px;overflow-y:auto}
+aside h2{font-weight:600;font-size:24px;line-height:1.15;margin:0 0 4px}
+aside h3{font-size:14px;color:var(--soft);font-weight:400;margin:18px 0 6px}
+aside label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
+aside input,aside select{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.conn{display:flex;flex-wrap:wrap;gap:6px}
+.conn button{min-height:36px;font-size:14px;padding:4px 10px}
+.empty{color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:18px}
+.note{font-size:13px;color:var(--soft);margin-top:20px}
+#modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:5}
+#modal.open{display:grid}
+#modal form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(420px,100%)}
+#modal form input,#modal form select{width:100%}
+@media(max-width:860px){main{grid-template-columns:1fr;height:auto}#stage{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>My project web</h1>
+    <p class="sub">Everything you're building and setting up, and how it connects.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search items" aria-label="Search items">
+  <div class="chips" id="groups" aria-label="Filter by group"></div>
+  <button class="main" id="add">Add item</button>
+  <button id="undo">Undo</button>
+</div>
+<main>
+  <div id="stage">
+    <svg id="svg" aria-label="Project web graph"><g id="world"><g id="links"></g><g id="nodes"></g></g></svg>
+    <div class="hint">Drag to move · scroll or pinch to zoom · click an item</div>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit to screen">⤢</button></div>
+  </div>
+  <aside id="panel"></aside>
+</main>
+<div id="modal"><form id="addf">
+  <h2 style="margin:0 0 6px;font-weight:600">Add an item</h2>
+  <label for="nname">Name</label><input id="nname" required>
+  <label for="ngroup">Group</label><select id="ngroup"></select>
+  <label for="nstatus">Status</label><select id="nstatus"></select>
+  <label for="nlink">Connect to</label><select id="nlink"></select>
+  <div class="row"><button class="main" type="submit">Add</button><button type="button" id="cancel">Cancel</button></div>
+</form></div>
+<script>
+{
+const GROUPS={me:{n:"You",c:"#ffffff"},device:{n:"Devices",c:"#ffd27a"},repo:{n:"Repos",c:"#ff5c8a"},plugin:{n:"Plugins & skills",c:"#8fd3ff"},setup:{n:"Setup",c:"#b9a6ff"},app:{n:"Apps & connectors",c:"#5ee0a0"},idea:{n:"Ideas",c:"#ffa98f"}};
+const STATUS={done:{n:"Done",c:"var(--done)"},doing:{n:"In progress",c:"var(--doing)"},todo:{n:"To do",c:"var(--todo)"},stuck:{n:"Stuck",c:"var(--stuck)"}};
+const SEED={nodes:[
+ {id:"me",name:"You",group:"me",status:"doing",notes:"The centre of the web."},
+ {id:"laptop",name:"Windows laptop",group:"device",status:"done",notes:"Claude Code installed with PowerShell. PATH fixed so typing claude works."},
+ {id:"iphone",name:"iPhone",group:"device",status:"done",notes:"Claude app."},
+ {id:"cloud",name:"Cloud session",group:"device",status:"done",notes:"Claude Code on the web. Builds things in your GitHub repos."},
+ {id:"p1",name:"project-1",group:"repo",status:"doing",notes:"GitHub repo, attached with write access. Only a README so far.",url:"https://github.com/lamaiworkflow12-lab/project-1"},
+ {id:"cc",name:"Claude Code",group:"setup",status:"done",notes:"Installed on the laptop."},
+ {id:"git",name:"Git",group:"setup",status:"done",notes:"Installed with winget so plugins can download."},
+ {id:"node",name:"Node.js",group:"setup",status:"todo",notes:"Needed for npx installs (claude-mem, Anatomy)."},
+ {id:"status",name:"Usage status line",group:"setup",status:"todo",notes:"Shows 5-hour and weekly limits. Run /statusline in Claude Code."},
+ {id:"sp",name:"Superpowers",group:"plugin",status:"done",notes:"Planning, TDD, debugging and code review skills.",url:"https://github.com/obra/superpowers"},
+ {id:"pt",name:"Ponytail",group:"plugin",status:"done",notes:"Pushes Claude to the simplest code that works.",url:"https://github.com/DietrichGebert/ponytail"},
+ {id:"cv",name:"Caveman",group:"plugin",status:"done",notes:"Shorter answers, fewer tokens. Also set the current status line.",url:"https://github.com/JuliusBrussee/caveman"},
+ {id:"cm",name:"claude-mem",group:"plugin",status:"stuck",notes:"Hooks fail: Bun not found. Fix: npx claude-mem install in PowerShell, then restart.",url:"https://github.com/thedotmack/claude-mem"},
+ {id:"an",name:"Anatomy",group:"plugin",status:"todo",notes:"Isometric illustration skill. Needs Node.js.",url:"https://github.com/wheresryan22/anatomy"},
+ {id:"cmp",name:"Composio",group:"app",status:"todo",notes:"One login for many apps. Windows support is experimental."},
+ {id:"gmail",name:"Gmail",group:"app",status:"done",notes:"Connected to Claude."},
+ {id:"gcal",name:"Google Calendar",group:"app",status:"done",notes:"Connected to Claude."},
+ {id:"gdrive",name:"Google Drive",group:"app",status:"done",notes:"Connected to Claude, with Docs and Sheets."},
+ {id:"gh",name:"GitHub",group:"app",status:"done",notes:"Claude GitHub App installed, pushes work."},
+ {id:"usage",name:"Usage widget",group:"idea",status:"todo",notes:"Add the Claude app's own Usage widget to the iPhone Home Screen."},
+ {id:"web",name:"This project web",group:"idea",status:"doing",notes:"A live map of everything you're doing."}
+],links:[["me","laptop"],["me","iphone"],["me","cloud"],["laptop","cc"],["cc","git"],["cc","node"],["cc","status"],["cc","sp"],["cc","pt"],["cc","cv"],["cc","cm"],["cc","an"],["node","cm"],["node","an"],["cv","status"],["git","sp"],["cloud","p1"],["p1","gh"],["me","p1"],["laptop","cmp"],["cmp","gmail"],["me","gmail"],["me","gcal"],["me","gdrive"],["iphone","usage"],["status","usage"],["p1","web"],["cloud","web"]]};
+const KEY="projectweb.v1";
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S,hist=[],sel=null,filt={q:"",groups:new Set()},view={x:0,y:0,k:1},sim=new Map(),drag=null,heat=1;
+
+function load(d){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=(d&&d.nodes)?d:(saved&&saved.nodes?saved:structuredClone(SEED));
+  start();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function commit(){hist.push(JSON.stringify(S));if(hist.length>50)hist.shift()}
+function change(fn){commit();fn();save();rebuild()}
+
+function start(){
+  window.claude?.hot?.snapshot?.(()=>S);
+  const w=$("stage").clientWidth,h=$("stage").clientHeight;
+  S.nodes.forEach((n,i)=>{const a=i/S.nodes.length*Math.PI*2;sim.set(n.id,{x:n.x??w/2+Math.cos(a)*200,y:n.y??h/2+Math.sin(a)*160,vx:0,vy:0})});
+  const me=sim.get("me");if(me){me.x=w/2;me.y=h/2}
+  view={x:0,y:0,k:1};
+  buildChips();rebuild();tick();
+}
+function deg(id){return S.links.filter(l=>l[0]===id||l[1]===id).length}
+function radius(n){return n.group==="me"?26:10+Math.min(deg(n.id),8)*1.6}
+function visible(n){
+  const q=filt.q.toLowerCase();
+  return (!filt.groups.size||filt.groups.has(n.group))&&(!q||(n.name+" "+(n.notes||"")).toLowerCase().includes(q));
+}
+function buildChips(){
+  $("groups").innerHTML=Object.entries(GROUPS).filter(([k])=>k!=="me").map(([k,g])=>`<button class="chip${filt.groups.has(k)?" on":""}" data-g="${k}"><span class="dot" style="background:${g.c}"></span>${g.n}</button>`).join("");
+}
+function rebuild(){
+  S.nodes.forEach(n=>{if(!sim.has(n.id)){const w=$("stage").clientWidth,h=$("stage").clientHeight;sim.set(n.id,{x:w/2+(Math.random()-.5)*80,y:h/2+(Math.random()-.5)*80,vx:0,vy:0})}});
+  const near=sel?new Set([sel,...S.links.filter(l=>l.includes(sel)).flat()]):null;
+  $("links").innerHTML=S.links.map((l,i)=>{const a=S.nodes.find(n=>n.id===l[0]),b=S.nodes.find(n=>n.id===l[1]);if(!a||!b)return"";
+    const dim=!visible(a)||!visible(b)||(near&&!(l.includes(sel)));return `<line class="link${near&&l.includes(sel)?" hi":""}${dim?" dim":""}" data-i="${i}"/>`}).join("");
+  $("nodes").innerHTML=S.nodes.map(n=>{const r=radius(n),g=GROUPS[n.group]||GROUPS.idea,st=STATUS[n.status]||STATUS.todo;
+    const dim=!visible(n)||(near&&!near.has(n.id));
+    return `<g class="node${dim?" dim":""}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.name)}, ${st.n}">
+      <circle r="${r+5}" class="ring" style="stroke:${st.c}" ${n.status==="todo"?'stroke-dasharray="3 4"':""}/>
+      <circle r="${r}" fill="${g.c}" ${n.id===sel?'stroke="#fff" stroke-width="3"':""}/>
+      <text y="${r+20}" text-anchor="middle" ${n.group==="me"?'font-weight="700" font-size="15"':""}>${esc(n.name)}</text></g>`}).join("");
+  stats();panel();heat=Math.max(heat,.4);
+}
+function stats(){
+  const c=k=>S.nodes.filter(n=>n.group!=="me"&&n.status===k).length;
+  $("stats").innerHTML=Object.entries(STATUS).map(([k,s])=>`<div class="stat"><b style="color:${s.c}">${c(k)}</b><span>${s.n}</span></div>`).join("");
+}
+function opts(o,cur){return Object.entries(o).filter(([k])=>k!=="me").map(([k,v])=>`<option value="${k}"${k===cur?" selected":""}>${v.n}</option>`).join("")}
+function panel(){
+  const n=S.nodes.find(x=>x.id===sel);
+  if(!n){
+    const stuck=S.nodes.filter(x=>x.status==="stuck"),next=S.nodes.filter(x=>x.status==="todo");
+    $("panel").innerHTML=`<h2>Overview</h2><p class="empty">Click any item in the web to see and edit it.</p>
+      <h3>Needs attention</h3><div class="conn">${stuck.map(x=>`<button data-go="${esc(x.id)}" style="border-color:var(--pink)">${esc(x.name)}</button>`).join("")||'<span class="empty">Nothing stuck</span>'}</div>
+      <h3>Up next</h3><div class="conn">${next.map(x=>`<button data-go="${esc(x.id)}">${esc(x.name)}</button>`).join("")||'<span class="empty">All clear</span>'}</div>
+      <div class="legend">${Object.values(STATUS).map(s=>`<span><span class="dot" style="background:${s.c}"></span> ${s.n}</span>`).join("")}</div>
+      <p class="note">The ring colour shows status; a dashed ring means to do. Your changes are saved in this browser.</p>
+      <div class="row"><button id="reset">Reset to starting map</button></div>`;
+    return;
+  }
+  const conns=S.links.filter(l=>l.includes(n.id)).map(l=>l[0]===n.id?l[1]:l[0]).map(id=>S.nodes.find(x=>x.id===id)).filter(Boolean);
+  const others=S.nodes.filter(x=>x.id!==n.id&&!conns.includes(x));
+  $("panel").innerHTML=`<h2>${esc(n.name)}</h2><span class="empty">${esc((GROUPS[n.group]||GROUPS.idea).n)}</span>
+    <label for="ename">Name</label><input id="ename" value="${esc(n.name)}">
+    ${n.group==="me"?"":`<label for="estatus">Status</label><select id="estatus">${opts(STATUS,n.status)}</select>
+    <label for="egroup">Group</label><select id="egroup">${opts(GROUPS,n.group)}</select>`}
+    <label for="enotes">Notes</label><textarea id="enotes">${esc(n.notes)}</textarea>
+    <label for="eurl">Link</label><input id="eurl" type="url" value="${esc(n.url)}" placeholder="https://">
+    ${n.url&&/^https?:\/\//.test(n.url)?`<p style="margin:8px 0 0"><a href="${esc(n.url)}" target="_blank" rel="noopener" style="color:var(--sky)">Open link</a></p>`:""}
+    <h3>Connected to (${conns.length}) · click to jump, × to unlink</h3>
+    <div class="conn">${conns.map(c=>`<span style="display:inline-flex"><button data-go="${esc(c.id)}">${esc(c.name)}</button><button data-unlink="${esc(c.id)}" aria-label="Unlink ${esc(c.name)}">×</button></span>`).join("")||'<span class="empty">No connections</span>'}</div>
+    <label for="elink">Connect to another item</label>
+    <select id="elink"><option value="">Choose…</option>${others.map(o=>`<option value="${esc(o.id)}">${esc(o.name)}</option>`).join("")}</select>
+    <div class="row"><button id="close">Back to overview</button>${n.group==="me"?"":'<button id="del" style="border-color:var(--pink)">Delete item</button>'}</div>`;
+}
+
+function tick(){
+  const W=$("stage").clientWidth,H=$("stage").clientHeight,arr=[...sim.entries()];
+  if(heat>.02){
+    for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++){
+      const a=arr[i][1],b=arr[j][1];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2),f=2600/d2;
+      dx/=d;dy/=d;a.vx-=dx*f;a.vy-=dy*f;b.vx+=dx*f;b.vy+=dy*f}
+    S.links.forEach(l=>{const a=sim.get(l[0]),b=sim.get(l[1]);if(!a||!b)return;
+      const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-110)*.02;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f});
+    arr.forEach(([id,p])=>{p.vx+=(W/2-p.x)*.004;p.vy+=(H/2-p.y)*.004;
+      if(drag&&drag.id===id)return;p.vx*=.82;p.vy*=.82;p.x+=p.vx*heat;p.y+=p.vy*heat});
+    if(!drag)heat*=.992;
+  }
+  draw();requestAnimationFrame(tick);
+}
+function draw(){
+  $("world").setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`);
+  document.querySelectorAll("#links line").forEach(el=>{const l=S.links[+el.dataset.i],a=sim.get(l[0]),b=sim.get(l[1]);if(a&&b){el.setAttribute("x1",a.x);el.setAttribute("y1",a.y);el.setAttribute("x2",b.x);el.setAttribute("y2",b.y)}});
+  document.querySelectorAll("#nodes .node").forEach(el=>{const p=sim.get(el.dataset.id);if(p)el.setAttribute("transform",`translate(${p.x},${p.y})`)});
+}
+function toWorld(e){const r=$("svg").getBoundingClientRect();return{x:(e.clientX-r.left-view.x)/view.k,y:(e.clientY-r.top-view.y)/view.k}}
+function zoom(f,cx,cy){const r=$("svg").getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;const k=Math.min(3,Math.max(.3,view.k*f));
+  view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k}
+function fit(){const ps=[...sim.values()];if(!ps.length)return;const r=$("svg").getBoundingClientRect();
+  const x0=Math.min(...ps.map(p=>p.x))-60,x1=Math.max(...ps.map(p=>p.x))+60,y0=Math.min(...ps.map(p=>p.y))-50,y1=Math.max(...ps.map(p=>p.y))+60;
+  view.k=Math.min(2,r.width/(x1-x0),r.height/(y1-y0));view.x=(r.width-(x0+x1)*view.k)/2;view.y=(r.height-(y0+y1)*view.k)/2}
+function select(id){sel=id;rebuild()}
+
+// pointer: drag nodes, pan background, pinch zoom
+const pts=new Map();let pan=null,moved=false,pinch=null;
+$("svg").addEventListener("pointerdown",e=>{
+  $("svg").setPointerCapture(e.pointerId);pts.set(e.pointerId,e);moved=false;
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)};drag=null;pan=null;return}
+  const g=e.target.closest(".node");
+  if(g){const w=toWorld(e),p=sim.get(g.dataset.id);drag={id:g.dataset.id,ox:p.x-w.x,oy:p.y-w.y};heat=Math.max(heat,.5)}
+  else{pan={x:e.clientX-view.x,y:e.clientY-view.y};$("svg").classList.add("panning")}
+});
+$("svg").addEventListener("pointermove",e=>{
+  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);
+  if(pinch&&pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=$("svg").getBoundingClientRect();
+    zoom(d/pinch.d,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top);pinch.d=d;return}
+  moved=true;
+  if(drag){const w=toWorld(e),p=sim.get(drag.id);p.x=w.x+drag.ox;p.y=w.y+drag.oy;p.vx=p.vy=0;heat=Math.max(heat,.3)}
+  else if(pan){view.x=e.clientX-pan.x;view.y=e.clientY-pan.y}
+});
+const up=e=>{
+  pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+  if(drag&&!moved)select(drag.id);
+  else if(pan&&!moved)select(null);
+  drag=null;pan=null;$("svg").classList.remove("panning");
+};
+$("svg").addEventListener("pointerup",up);$("svg").addEventListener("pointercancel",up);
+$("svg").addEventListener("wheel",e=>{e.preventDefault();const r=$("svg").getBoundingClientRect();zoom(e.deltaY<0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$("nodes").addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();select(g.dataset.id)}});
+$("zin").onclick=()=>zoom(1.25);$("zout").onclick=()=>zoom(.8);$("fit").onclick=fit;
+
+$("q").addEventListener("input",e=>{filt.q=e.target.value;rebuild()});
+$("groups").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=b.dataset.g;filt.groups.has(g)?filt.groups.delete(g):filt.groups.add(g);buildChips();rebuild()});
+$("undo").onclick=()=>{const p=hist.pop();if(!p)return;S=JSON.parse(p);if(sel&&!S.nodes.some(n=>n.id===sel))sel=null;save();rebuild()};
+
+$("panel").addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.go){select(t.dataset.go);return}
+  if(t.dataset.unlink){const a=sel,b=t.dataset.unlink;change(()=>{S.links=S.links.filter(l=>!(l.includes(a)&&l.includes(b)))});return}
+  if(t.id==="close")select(null);
+  if(t.id==="del"){const id=sel;sel=null;change(()=>{S.nodes=S.nodes.filter(n=>n.id!==id);S.links=S.links.filter(l=>!l.includes(id));sim.delete(id)})}
+  if(t.id==="reset"){change(()=>{S=structuredClone(SEED);sim.clear()});start()}
+});
+$("panel").addEventListener("change",e=>{
+  const n=S.nodes.find(x=>x.id===sel);if(!n)return;const t=e.target;
+  const map={ename:"name",estatus:"status",egroup:"group",enotes:"notes",eurl:"url"};
+  if(map[t.id]){change(()=>{n[map[t.id]]=t.value.trim()||(t.id==="ename"?n.name:"")})}
+  if(t.id==="elink"&&t.value){const v=t.value;change(()=>S.links.push([n.id,v]))}
+});
+
+$("add").onclick=()=>{
+  $("ngroup").innerHTML=opts(GROUPS,"idea");$("nstatus").innerHTML=opts(STATUS,"todo");
+  $("nlink").innerHTML=S.nodes.map(n=>`<option value="${esc(n.id)}"${n.id===(sel||"me")?" selected":""}>${esc(n.name)}</option>`).join("");
+  $("nname").value="";$("modal").classList.add("open");$("nname").focus();
+};
+$("cancel").onclick=()=>$("modal").classList.remove("open");
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").classList.remove("open")});
+$("addf").addEventListener("submit",e=>{
+  e.preventDefault();const name=$("nname").value.trim();if(!name)return;
+  const id="n"+Date.now().toString(36),to=$("nlink").value,p=sim.get(to);
+  if(p)sim.set(id,{x:p.x+(Math.random()-.5)*60,y:p.y+(Math.random()-.5)*60,vx:0,vy:0});
+  change(()=>{S.nodes.push({id,name,group:$("ngroup").value,status:$("nstatus").value,notes:""});if(to)S.links.push([id,to])});
+  $("modal").classList.remove("open");select(id);
+});
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="z"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("undo").click()}if(e.key==="Escape")$("modal").classList.remove("open")});
+addEventListener("claude:export",e=>e.detail.setRows("#stage",S.nodes.map(n=>({Name:n.name,Group:(GROUPS[n.group]||{}).n,Status:(STATUS[n.status]||{}).n,Notes:n.notes||"",Link:n.url||"",Connected:S.links.filter(l=>l.includes(n.id)).map(l=>S.nodes.find(x=>x.id===(l[0]===n.id?l[1]:l[0]))?.name).filter(Boolean).join(", ")}))));
+
+const boot=()=>window.claude?.hot?.ready?window.claude.hot.ready(load):load(window.claude?.hot?.data);
+document.readyState==="loading"?addEventListener("DOMContentLoaded",boot):boot();
+setTimeout(fit,1800);
+}
+</script>
+</body>
+</html>
